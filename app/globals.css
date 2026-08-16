@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-0: #050510;
+  --color-bg-1: #080817;
+  --color-bg-2: #0d0a1f;
+
+  --color-purple-0: #6d4aff;
+  --color-purple-1: #8b5cf6;
+  --color-pink-0: #ff6fae;
+  --color-pink-1: #ff8fc7;
+  --color-pink-soft: #ffc1dc;
+
+  --color-text-0: #ffffff;
+  --color-text-1: #e9e5ef;
+  --color-text-2: #a7a1b5;
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--color-bg-0);
+  --color-foreground: var(--color-text-0);
+  --font-sans: var(--font-body);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(109, 74, 255, 0.15), transparent 36%),
+    radial-gradient(circle at 84% 30%, rgba(255, 111, 174, 0.14), transparent 34%),
+    linear-gradient(180deg, var(--color-bg-0), var(--color-bg-1) 44%, var(--color-bg-2));
+  color: var(--color-text-0);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.font-script {
+  font-family: var(--font-script), "Brush Script MT", cursive;
+}
+
+.section-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+  opacity: 0.65;
+}
+
+.heart-shape {
+  transform: rotate(-45deg);
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--color-pink-0), var(--color-purple-0));
+  box-shadow:
+    0 0 45px rgba(255, 111, 174, 0.42),
+    0 0 85px rgba(109, 74, 255, 0.26);
+}
+
+.heart-shape::before,
+.heart-shape::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.heart-shape::before {
+  top: -50%;
+  left: 0;
+}
+
+.heart-shape::after {
+  left: 50%;
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

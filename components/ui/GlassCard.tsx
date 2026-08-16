@@ -1,0 +1,14 @@
+import { HTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
+
+export function GlassCard({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={cn(
+        "rounded-3xl border border-[var(--color-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-6 shadow-[0_18px_60px_rgba(0,0,0,0.4)] backdrop-blur-md",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
