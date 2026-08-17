@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Heart } from "@/components/ui/Heart";
@@ -17,9 +17,24 @@ const celebrationHearts = Array.from({ length: 14 }).map((_, index) => ({
 
 export function ForgivenessSection() {
   const [answer, setAnswer] = useState<AnswerState>("idle");
+  const hasResponded = useRef(false);
   const prefersReducedMotion = useReducedMotion();
 
   const revealLines = useMemo(() => finalMessages.preQuestionLines, []);
+
+  const handleAnswer = (response: "yes" | "no") => {
+    if (hasResponded.current) return;
+    hasResponded.current = true;
+    setAnswer(response);
+
+    fetch("/api/forgiveness", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ response }),
+    }).catch(() => {
+      // Silent failure. Errors are logged server-side.
+    });
+  };
 
   return (
     <section id="forgiveness" className="section-shell relative overflow-hidden px-4 py-24 sm:px-5 md:px-6 md:py-32">
@@ -53,8 +68,23 @@ export function ForgivenessSection() {
         </motion.h2>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button type="button" onClick={() => setAnswer("yes")}>Yes, I forgive you ♡</Button>
-          <Button type="button" variant="secondary" onClick={() => setAnswer("no")}>Not yet</Button>
+          <Button
+            type="button"
+            disabled={answer !== "idle"}
+            className="disabled:cursor-not-allowed disabled:opacity-60"
+            onClick={() => handleAnswer("yes")}
+          >
+            Yes, I forgive you ♡
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={answer !== "idle"}
+            className="disabled:cursor-not-allowed disabled:opacity-60"
+            onClick={() => handleAnswer("no")}
+          >
+            Not yet
+          </Button>
         </div>
 
         <AnimatePresence mode="wait">
